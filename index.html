@@ -15,7 +15,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet" />
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
@@ -111,7 +111,7 @@
 
                     <div class="sobre-stats">
                         <div class="stat">
-                            <span class="stat-num" data-target="7">0</span>
+                            <span class="stat-num" data-target="8">0</span>
                             <p>Projetos</p>
                         </div>
                         <div class="stat">
@@ -205,10 +205,10 @@
                     <span class="skill-category">Estilo</span>
                 </div>
 
-                <div class="skill-tile featured">
+                <div class="skill-tile">
                     <span class="skill-num">07</span>
                     <span class="skill-name">JavaScript</span>
-                    <span class="skill-category">Lógica</span>
+                    <span class="skill-category">Em estudo</span>
                 </div>
 
                 <div class="skill-tile">
@@ -226,15 +226,17 @@
     <section class="projetos" id="projetos">
         <div class="section-inner">
 
+            <button type="button" class="btn-ghost projects-back" id="projectsBack">← Voltar</button>
+
             <div class="section-header">
-                <p class="section-label">// projetos</p>
-                <h2 class="section-title">Trabalhos Recentes</h2>
-                <p class="section-sub">Passe o mouse sobre cada projeto para explorar.</p>
+                <p class="section-label" id="projectsLabel">// projetos em destaque</p>
+                <h2 class="section-title" id="projectsTitle">Projetos em Destaque</h2>
+                <p class="section-sub" id="projectsSub">Os projetos mais importantes primeiro.</p>
             </div>
 
             <div class="projects-grid" id="projectsGrid">
 
-                <article class="project-card cover-1">
+                <article class="project-card is-featured cover-1">
                     <span class="project-num" aria-hidden="true">01</span>
                     <div class="project-info">
                         <h3>Dashboard de Conformidade Documental</h3>
@@ -250,22 +252,21 @@
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card cover-2">
+                <article class="project-card is-featured cover-2">
                     <span class="project-num" aria-hidden="true">02</span>
                     <div class="project-info">
                         <h3>OmniVisual BI Studio</h3>
                         <p>Visual personalizado para Power BI voltado a relatórios corporativos e executivos: barras e colunas, linhas e áreas, pizza e rosca, mapas, tabela/matriz e KPI.</p>
                         <div class="project-tags">
                             <span class="project-tag">Power BI</span>
+                            <span class="project-tag quiet">TypeScript</span>
                         </div>
                         <div class="project-btns">
                             <a class="project-btn src" href="https://github.com/rehkkj/omnivisual" target="_blank" rel="noopener">ver no GitHub</a>
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card cover-3 has-shot shot-readinglibrary">
+                <article class="project-card is-featured cover-3 has-shot shot-readinglibrary">
                     <span class="project-num" aria-hidden="true">03</span>
                     <div class="project-info">
                         <h3>ReadingLibrary</h3>
@@ -274,6 +275,8 @@
                             <span class="project-tag">PDF</span>
                             <span class="project-tag">EPUB</span>
                             <span class="project-tag">CBZ</span>
+                            <span class="project-tag quiet">TypeScript</span>
+                            <span class="project-tag quiet">TypeScript</span>
                         </div>
                         <div class="project-btns">
                             <a class="project-btn demo" href="https://readinglibrary.onrender.com/" target="_blank" rel="noopener">ver site</a>
@@ -281,9 +284,21 @@
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card cover-4 has-shot shot-databricks">
+                <article class="project-card is-featured cover-4 has-shot shot-aura-beleza" tabindex="0">
                     <span class="project-num" aria-hidden="true">04</span>
+                    <div class="project-info">
+                        <h3>Aura Beleza — Cosméticos</h3>
+                        <p>Loja de cosméticos multimarcas — Avon, Akmos e O Boticário — com catálogo, busca, filtros, sacola e checkout demonstrativo.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">E-commerce</span>
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag quiet">JavaScript</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card is-extra cover-4 has-shot shot-databricks">
+                    <span class="project-num" aria-hidden="true">05</span>
                     <div class="project-info">
                         <h3>Databricks Academy</h3>
                         <p>Plataforma interativa de estudos de Databricks — Lakehouse, Delta Lake, PySpark, Spark SQL e Unity Catalog — com exercícios corrigidos em tempo real.</p>
@@ -291,6 +306,8 @@
                             <span class="project-tag">Databricks</span>
                             <span class="project-tag">PySpark</span>
                             <span class="project-tag">Spark SQL</span>
+                            <span class="project-tag quiet">JavaScript</span>
+                            <span class="project-tag quiet">JavaScript</span>
                         </div>
                         <div class="project-btns">
                             <a class="project-btn demo" href="https://rehkkj.github.io/Databricks-Project-Academy/" target="_blank" rel="noopener">ver site</a>
@@ -298,9 +315,8 @@
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card cover-1 has-shot shot-sidean">
-                    <span class="project-num" aria-hidden="true">05</span>
+                <article class="project-card is-extra cover-1 has-shot shot-sidean">
+                    <span class="project-num" aria-hidden="true">06</span>
                     <div class="project-info">
                         <h3>Sidean — Materiais Elétricos</h3>
                         <p>Site institucional completo para uma distribuidora de materiais elétricos, com catálogo, marcas parceiras, FAQ e contato comercial.</p>
@@ -315,9 +331,8 @@
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card cover-2 has-shot shot-tecblog">
-                    <span class="project-num" aria-hidden="true">06</span>
+                <article class="project-card is-extra cover-2 has-shot shot-tecblog">
+                    <span class="project-num" aria-hidden="true">07</span>
                     <div class="project-info">
                         <h3>TecBlog</h3>
                         <p>Blog de tecnologia responsivo, com posts e layout editorial.</p>
@@ -332,9 +347,8 @@
                         </div>
                     </div>
                 </article>
-
-                <article class="project-card cover-3 has-shot shot-login">
-                    <span class="project-num" aria-hidden="true">07</span>
+                <article class="project-card is-extra cover-3 has-shot shot-login">
+                    <span class="project-num" aria-hidden="true">08</span>
                     <div class="project-info">
                         <h3>Tela de Login</h3>
                         <p>Interface de login e cadastro construída com HTML e CSS.</p>
@@ -349,6 +363,13 @@
                     </div>
                 </article>
 
+            </div>
+
+            <div class="projects-actions">
+                <button type="button" class="btn-all-projects" id="showAllProjects" aria-expanded="false">
+                    Ver todos os projetos <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+                <p class="projects-count">4 em destaque · 8 no total</p>
             </div>
 
         </div>

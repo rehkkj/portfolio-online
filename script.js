@@ -270,6 +270,53 @@
         })();
 
         /* =====================================================
+           PROJETOS — destaques x todos (vista tipo página)
+           ===================================================== */
+        (function initProjectsView() {
+            var showAllBtn = document.getElementById('showAllProjects');
+            var backBtn = document.getElementById('projectsBack');
+            var label = document.getElementById('projectsLabel');
+            var title = document.getElementById('projectsTitle');
+            var sub = document.getElementById('projectsSub');
+            var savedScroll = 0;
+
+            function setAllProjects(show) {
+                if (show) savedScroll = window.scrollY;
+                document.body.classList.toggle('show-all-projects', show);
+                showAllBtn.setAttribute('aria-expanded', show ? 'true' : 'false');
+                label.textContent = show ? '// todos os projetos' : '// projetos em destaque';
+                title.textContent = show ? 'Todos os Projetos' : 'Projetos em Destaque';
+                sub.textContent = show
+                    ? 'Todos os projetos, dos mais importantes aos estudos e exercícios.'
+                    : 'Os projetos mais importantes primeiro.';
+                if (show) {
+                    document.querySelectorAll('.project-card.is-extra').forEach(function (card) {
+                        card.classList.add('visible');
+                    });
+                    window.scrollTo(0, 0);
+                } else {
+                    window.scrollTo(0, savedScroll);
+                }
+            }
+
+            showAllBtn.addEventListener('click', function () { setAllProjects(true); });
+            backBtn.addEventListener('click', function () { setAllProjects(false); });
+
+            /* Links de navegação saem da vista de todos antes de rolar */
+            document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (document.body.classList.contains('show-all-projects')) {
+                        document.body.classList.remove('show-all-projects');
+                        showAllBtn.setAttribute('aria-expanded', 'false');
+                        label.textContent = '// projetos em destaque';
+                        title.textContent = 'Projetos em Destaque';
+                        sub.textContent = 'Os projetos mais importantes primeiro.';
+                    }
+                });
+            });
+        })();
+
+        /* =====================================================
            SMOOTH SCROLL
            ===================================================== */
         document.querySelectorAll('a[href^="#"]').forEach(function (link) {

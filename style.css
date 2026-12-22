@@ -632,11 +632,12 @@
             /* Prévia já com um pouco de cor; o hover revela o print inteiro */
             filter: grayscale(40%) brightness(0.9);
         }
-        .project-card.shot-readinglibrary { background-image: url(imgs/projeto-1.jpeg); background-position: left top; }
-        .project-card.shot-databricks     { background-image: url(imgs/projeto-2.jpeg); background-position: left top; }
-        .project-card.shot-sidean         { background-image: url(imgs/projeto-3.jpeg); background-position: left top; }
-        .project-card.shot-tecblog        { background-image: url(imgs/projeto-4.jpeg); }
-        .project-card.shot-login          { background-image: url(imgs/projeto-5.jpeg); }
+        .project-card.shot-readinglibrary { background-image: url("imgs/projeto-1.svg"); background-position: left top; }
+        .project-card.shot-databricks { background-image: url("imgs/projeto-2.svg"); background-position: left top; }
+        .project-card.shot-sidean { background-image: url("imgs/projeto-3.svg"); background-position: left top; }
+        .project-card.shot-tecblog { background-image: url("imgs/projeto-4.svg"); }
+        .project-card.shot-login { background-image: url("imgs/projeto-5.svg"); }
+        .project-card.shot-aura-beleza { background-image: url("imgs/projeto-6.svg"); background-position: left center; }
 
         /* Sem a grade por cima do print, pra prévia ficar limpa */
         .project-card.has-shot::after { display: none; }
@@ -731,6 +732,12 @@
             border-radius: 3px;
         }
 
+        /* Linguagem do projeto, sem destaque: está lá, mas não é o foco do card */
+        .project-tag.quiet {
+            color: var(--muted);
+            border-color: rgba(148, 163, 184, 0.18);
+        }
+
         .project-btns {
             display: flex;
             gap: 0.75rem;
@@ -780,6 +787,60 @@
             .project-card { filter: none; height: auto; min-height: 300px; }
             .project-info { position: relative; transform: none; opacity: 1; padding-top: 7rem; }
         }
+
+        /* Destaques na página principal; o restante só na vista de todos */
+        body:not(.show-all-projects) .project-card.is-extra { display: none; }
+
+        .projects-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .btn-all-projects {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.95rem 2.2rem;
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all var(--transition);
+        }
+
+        .btn-all-projects:hover {
+            background: var(--accent);
+            color: var(--bg);
+            box-shadow: 0 0 24px rgba(191,122,254,0.45);
+        }
+
+        .btn-all-projects .btn-arrow { display: inline-block; transition: transform var(--transition); }
+        .btn-all-projects:hover .btn-arrow { transform: translateX(5px); }
+
+        .projects-count {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        /* Vista "todos os projetos": funciona como uma página à parte */
+        .projects-back { display: none; margin-bottom: 2.5rem; }
+
+        body.show-all-projects .projects-back { display: inline-flex; }
+        body.show-all-projects .projects-actions { display: none; }
+        body.show-all-projects .hero,
+        body.show-all-projects .sobre,
+        body.show-all-projects .habilidades,
+        body.show-all-projects .contato { display: none; }
+        body.show-all-projects .projetos .section-inner { padding-top: 9rem; }
+        body.show-all-projects .projetos { border-top: none; }
 
         /* =====================================================
            CONTATO
