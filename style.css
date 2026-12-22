@@ -624,13 +624,13 @@
         .project-card.cover-3 { background-image: radial-gradient(ellipse at 85% 85%, rgba(124,58,237,0.5) 0%, transparent 55%), linear-gradient(30deg, #1e1038 0%, #0D0D0F 70%); }
         .project-card.cover-4 { background-image: radial-gradient(ellipse at 50% 0%, rgba(191,122,254,0.4) 0%, transparent 60%), linear-gradient(180deg, #140a26 0%, #0D0D0F 75%); }
 
-        /* Capas com print real do site (projetos que têm site no ar) */
+        /* Capas com print real do site em tema escuro (projetos que têm site no ar) */
         .project-card.has-shot {
             background-size: cover;
             background-position: center top;
             background-repeat: no-repeat;
             /* Prévia já com um pouco de cor; o hover revela o print inteiro */
-            filter: grayscale(55%) brightness(0.82);
+            filter: grayscale(40%) brightness(0.9);
         }
         .project-card.shot-readinglibrary { background-image: url(imgs/projeto-1.jpeg); background-position: left top; }
         .project-card.shot-databricks     { background-image: url(imgs/projeto-2.jpeg); background-position: left top; }
@@ -642,7 +642,7 @@
         .project-card.has-shot::after { display: none; }
 
         /* Overlay escuro/roxo sobre o print: texto legível
-           mesmo nos sites de fundo claro */
+           sobre a prévia em tema escuro */
         .project-card.has-shot::before {
             background:
                 linear-gradient(to top, rgba(5,5,5,0.94) 0%, rgba(5,5,5,0.68) 45%, rgba(5,5,5,0.22) 75%, rgba(5,5,5,0.05) 100%),
